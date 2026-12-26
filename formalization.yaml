@@ -1,0 +1,83 @@
+version: v0.4
+project:
+  name: Erdős 267 — Reciprocal Fibonacci sums under perturbations
+  description: For a strictly increasing sequence of positive indices with a fixed ratio gap above one, perturb
+    each index by a bounded multiplicative factor. The sum of reciprocal Fibonacci numbers over the distinct output
+    indices converges to an irrational limit.
+  authors:
+  - C. M. Hong
+  license: CC-BY-4.0
+  responsible_maintainers:
+  - C. M. Hong
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11J72
+sources:
+- title: Proof of Erdős 267
+  authors:
+  - C. M. Hong
+  type: preprint
+  id: 10.5281/zenodo.25463323
+  location: https://doi.org/10.5281/zenodo.25463323
+  relationship: formalizes
+  license: CC-BY-4.0
+  author_endorsement: participated
+- title: Erdős Problem 267
+  type: problem statement
+  location: https://www.erdosproblems.com/267
+  relationship: background
+  author_endorsement: n/a
+related_formalizations:
+- id: https://zenodo.org/records/25463323
+  relationship: adapts
+  note: Port of the Lean 4.29.0 supplement Proof_of_Erdős_267.zip to Lean 4.37.1 with a separate comparison statement
+    and solution.
+status:
+  scope: The ratio-gap input and bounded multiplicative perturbation theorem with each output index counted once.
+    No claim about all density-zero sets or the conditional classification is made.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Orly AI
+    - OpenAI Codex
+    framework: Orchestration AI
+    tool_setup: Local model assistance, external AI tools from Anthropic and OpenAI, Lean 4 and Mathlib tactics.
+      Codex prepared the comparison project and port.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: local machine and hosted services
+    prompting_notes: Formalize the result and check its scope against the paper. Prepare a separate Lean project
+      for comparison.
+  spend_usd: not tracked
+  notes: Research assistance from Orchestration AI, Orly AI, Anthropic and OpenAI. Formalization with Lean 4 and
+    Mathlib. Research programme at OrchestrationAI.com, Abu Dhabi, UAE. Model versions and the division of work
+    on individual lemmas were not recorded here.
+fidelity:
+  divergences: The ratio-gap input and bounded multiplicative perturbation theorem with each output index counted
+    once. No claim about all density-zero sets or the conditional classification is made.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: Compared the stated hypotheses with the corresponding source declarations. Independent human review and
+    Palomar review are pending.
+alignment:
+  namespace: Hong267
+  statements:
+  - source: Proof of Erdős 267
+    lean: Hong267.perturbed
+    module: Solution
+    status: proved
+    note: The ratio-gap input and bounded multiplicative perturbation theorem with each output index counted once.
+      No claim about all density-zero sets or the conditional classification is made.
+acknowledgements: Research assistance from Orchestration AI, Orly AI, Anthropic and OpenAI. Formalization with Lean
+  4 and Mathlib. Research programme at OrchestrationAI.com, Abu Dhabi, UAE.
