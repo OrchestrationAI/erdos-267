@@ -4,7 +4,21 @@
 
 For a strictly increasing sequence of positive indices with a fixed ratio gap above one, perturb each index by a bounded multiplicative factor. The sum of reciprocal Fibonacci numbers over the distinct output indices converges to an irrational limit.
 
-## What to check
+## Check this repository
+
+[Challenge](Challenge.lean) · [Solution](Solution.lean) · [Proof source](Erdos267_IsolationBound.lean) · [Scope and provenance](formalization.yaml)
+
+With Git, elan and a Linux environment supporting bubblewrap, run the following commands from a fresh clone. The toolchain and Mathlib revision are pinned.
+
+```sh
+lake exe cache get
+lake build
+lake comparator
+```
+
+The repository ports the published development to Lean 4.37.1. The deliberate `sorry` placeholders in the challenge specify the comparison targets. The solution proves those statements from the proof source. The comparison isolates bounded perturbations of a ratio-gap sequence.
+
+## Published proof guide
 
 Start with `Fib267.Appendix.erdos267Perturbed` in `Erdos267_IsolationBound.lean`. The general stability theorem `Fib267.Appendix.perturbationHasSum` assumes a bounded number of input indices per dyadic interval. The unrestricted density-zero question remains open. The paper’s conditional Theorem 4 is separate.
 
@@ -18,7 +32,7 @@ lake build
 lake env lean Erdos267_IsolationBound.lean
 ```
 
-The published sources target Lean 4.29.0 and Mathlib v4.29.0. The archive is the reference version for the paper. Any port to a newer toolchain needs its own verification.
+The published sources target Lean 4.29.0 and Mathlib v4.29.0. The archive is the reference version for the paper.
 
 ## Credits
 
